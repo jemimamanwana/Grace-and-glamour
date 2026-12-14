@@ -5,8 +5,8 @@ node_modules/
 .env*.local
 
 # Original photo folders (the site uses the cleaned copies in images/)
-Wigs/
-earings/
-Mens necklaces/
-vid */
-New images/
+/Wigs/
+/earings/
+/Mens necklaces/
+/vid */
+/New images/
