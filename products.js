@@ -43,6 +43,39 @@ window.GG_PRODUCTS = [
   "h": 1280
  },
  {
+  "id": "gold-flower-pendant-set",
+  "name": "Gold Flower Pendant Set",
+  "cat": "necklaces",
+  "style": "gold",
+  "price": null,
+  "desc": "Four-petal flower pendant & matching earrings, stainless steel",
+  "img": "images/jewellery/gold-flower-pendant-set.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ {
+  "id": "pearl-cluster-set",
+  "name": "Pearl Cluster Set",
+  "cat": "necklaces",
+  "style": "pearl",
+  "price": null,
+  "desc": "Pearl and crystal leaf collar necklace & matching earrings",
+  "img": "images/jewellery/pearl-cluster-set.jpg",
+  "w": 1078,
+  "h": 1137
+ },
+ {
+  "id": "rainbow-crystal-set",
+  "name": "Rainbow Crystal Set",
+  "cat": "necklaces",
+  "style": "crystal",
+  "price": null,
+  "desc": "Multicolour crystal statement necklace & teardrop earrings",
+  "img": "images/jewellery/rainbow-crystal-set.jpg",
+  "w": 738,
+  "h": 760
+ },
+ {
   "id": "sunburst-pendant",
   "name": "Sunburst Circle Pendant",
   "cat": "necklaces",
