@@ -10,6 +10,92 @@
 // change id/name/cat/img, and it will appear in the right category automatically.
 window.GG_PRODUCTS = [
  {
+  "id": "heart-charm-pendant",
+  "name": "Heart Charm Pendant",
+  "cat": "necklaces",
+  "style": "gold",
+  "price": null,
+  "desc": "Gold heart drop with a crystal disc on a fine rope chain",
+  "img": "images/jewellery/heart-charm-pendant.jpg",
+  "w": 1000,
+  "h": 1333
+ },
+ {
+  "id": "heart-lock-chain-necklace",
+  "name": "Heart Lock Chain Necklace",
+  "cat": "necklaces",
+  "style": "gold",
+  "price": null,
+  "desc": "Bold curb chain with a toggle clasp and textured heart",
+  "img": "images/jewellery/heart-lock-chain-necklace.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ {
+  "id": "blossom-pendant-set",
+  "name": "Blossom Pendant Set",
+  "cat": "necklaces",
+  "style": "gold",
+  "price": null,
+  "desc": "Flower pendant necklace & matching stud earrings",
+  "img": "images/jewellery/blossom-pendant-set.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ {
+  "id": "sunburst-pendant",
+  "name": "Sunburst Circle Pendant",
+  "cat": "necklaces",
+  "style": "gold",
+  "price": null,
+  "desc": "Open circle pendant with a sparkling textured edge",
+  "img": "images/jewellery/sunburst-pendant.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ {
+  "id": "bamboo-hoop-pendant",
+  "name": "Bamboo Hoop Pendant",
+  "cat": "necklaces",
+  "style": "gold",
+  "price": null,
+  "desc": "Bamboo-style ring pendant on a delicate chain",
+  "img": "images/jewellery/bamboo-hoop-pendant.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ {
+  "id": "starfish-set",
+  "name": "Starfish Set",
+  "cat": "necklaces",
+  "style": "gold",
+  "price": null,
+  "desc": "Curb chain necklace with starfish pendant & starfish stud earrings",
+  "img": "images/jewellery/starfish-set.jpg",
+  "w": 500,
+  "h": 960
+ },
+ {
+  "id": "clover-colour-set",
+  "name": "Clover Colour Set",
+  "cat": "necklaces",
+  "style": "crystal",
+  "colours": [
+   "Black",
+   "White",
+   "Red",
+   "Green",
+   "Blue",
+   "Pink",
+   "Burgundy"
+  ],
+  "price": null,
+  "desc": "Four-leaf clover necklace & earrings — pick your colour",
+  "img": "images/jewellery/clover-colour-set.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ {
   "id": "emerald-blossom-set",
   "name": "Emerald Blossom Set",
   "cat": "necklaces",
@@ -460,5 +546,25 @@ window.GG_PRODUCTS = [
   "img": "images/mens/gold-leather-bracelet.jpg",
   "w": 447,
   "h": 447
+ },
+ {
+  "id": "fashion-ring-collection",
+  "name": "Fashion Ring Collection",
+  "cat": "rings",
+  "price": null,
+  "desc": "Statement, stacked and crystal rings — tell us your favourite and your size",
+  "img": "images/jewellery/fashion-ring-collection.jpg",
+  "w": 960,
+  "h": 1280
+ },
+ {
+  "id": "pearl-flower-bracelet",
+  "name": "Pearl Flower Bracelet",
+  "cat": "bracelets",
+  "price": null,
+  "desc": "Fine double chain with a mother-of-pearl flower charm, adjustable",
+  "img": "images/jewellery/pearl-flower-bracelet.jpg",
+  "w": 960,
+  "h": 1280
  }
 ];

@@ -60,8 +60,10 @@
                         <div class="field"><label for="notes">Order notes <small>(optional)</small></label><textarea id="notes" name="notes" placeholder="Gift wrapping, preferred delivery time, wig length or colour..."></textarea></div>
                     </div>
 
+                    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+                    <p class="co-error" data-co-error role="alert" hidden></p>
                     <button type="submit" class="btn btn-dark btn-block co-place">Place Order</button>
-                    <p class="co-fine">After placing your order, WhatsApp opens with your full order so you can send it to us. We'll confirm availability, payment and delivery there.</p>
+                    <p class="co-fine">No payment online &mdash; you pay when you collect or receive your order. After placing it, WhatsApp opens with your full order so you can send it to us.</p>
                 </form>
 
                 <aside class="co-summary" data-co-summary aria-label="Order summary"></aside>
@@ -69,6 +71,7 @@
         </div>
     </main>
 
+    <script src="shop-config.js"></script>
     <script src="products.js"></script>
     <script src="main.js"></script>
 </body>

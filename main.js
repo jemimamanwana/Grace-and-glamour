@@ -2,37 +2,23 @@
 (function () {
     'use strict';
 
-    /* ------------------------------------------------------------------
-       SETTINGS — edit these
-       ------------------------------------------------------------------ */
-    const WA_NUMBER = '26662293048';
-    const PHONE_DISPLAY = '+266 6229 3048';
-    const EMAIL = 'gracemanwana290@gmail.com';
-
-    // Prices: false = hidden everywhere (you confirm prices on WhatsApp).
-    // Set to true once you've added prices in products.js.
-    const SHOW_PRICES = false;
-
-    // Delivery choices at checkout. fee: a number in Pula, or null = "confirmed on WhatsApp".
-    const DELIVERY = [
-        { id: 'maseru', label: 'Maseru Mall', note: 'Free — we’ll meet you at Maseru Mall; time arranged on WhatsApp', fee: 0, needsAddress: false },
-        { id: 'pioneer', label: 'Pioneer Mall', note: 'Free — we’ll meet you at Pioneer Mall; time arranged on WhatsApp', fee: 0, needsAddress: false },
-        { id: 'delivery', label: 'Delivery to your location', note: 'Anywhere else — P50 extra for transport', fee: 50, needsAddress: true }
-    ];
-    // Payment choices at checkout. Remove any you don't accept.
-    const PAYMENT = [
-        { id: 'eft', label: 'Bank transfer (EFT)', note: 'We’ll send our bank details with your order confirmation' },
-        { id: 'orange', label: 'Orange Money', note: 'We’ll send the number to pay to' },
-        { id: 'cash', label: 'Cash on collection / delivery', note: 'Pay when you receive your order' }
-    ];
+    /* Settings live in shop-config.js (shared with the server). */
+    const CFG = window.GG_CONFIG || {};
+    const WA_NUMBER = CFG.whatsapp || '';
+    const PHONE_DISPLAY = CFG.phoneDisplay || '';
+    const EMAIL = CFG.email || '';
+    const SHOW_PRICES = !!CFG.showPrices;
+    const CURRENCY = CFG.currency || 'P';
+    const DELIVERY = CFG.delivery || [];
+    const PAYMENT = CFG.payment || [];
 
     /* ------------------------------------------------------------------ */
     const products = window.GG_PRODUCTS || [];
     const CATS = {
         necklaces: { title: 'Necklaces', crumb: 'Necklaces', intro: 'Gold that shines every day, crystal that steals the room and pearls with a romantic twist — every set made to be worn together.', img: 'images/jewellery/ivory-rose-choker.jpg', filters: { gold: 'Gold', crystal: 'Crystal & Gemstone', pearl: 'Pearl' } },
         wigs: { title: 'Wigs', crumb: 'Wigs', intro: 'Natural lace hairlines, soft textures and lasting volume — a new look in minutes.', img: 'images/wigs/water-wave-lace-wig.jpg' },
-        rings: { title: 'Rings', crumb: 'Rings', intro: 'Rings from our matching sets — each one comes with its necklace and earrings.', img: 'images/jewellery/halo-circle-set.jpg' },
-        bracelets: { title: 'Bracelets', crumb: 'Bracelets', intro: 'Bangles and bracelets to finish every look — most come as part of a matching set.', img: 'images/jewellery/grand-pearl-set.jpg' },
+        rings: { title: 'Rings', crumb: 'Rings', intro: 'Statement and stackable fashion rings, plus the rings from our matching sets.', img: 'images/jewellery/fashion-ring-collection.jpg' },
+        bracelets: { title: 'Bracelets', crumb: 'Bracelets', intro: 'Delicate chains and bangles to finish every look — on their own or as part of a matching set.', img: 'images/jewellery/grand-pearl-set.jpg' },
         mens: { title: 'For Men', crumb: 'For Men', intro: 'Clean, confident bracelets and chains for him.', img: 'images/mens/classic-silver-bar-necklace.jpg', members: ['mens-bracelets', 'mens-necklaces'], filters: { 'mens-bracelets': 'Bracelets', 'mens-necklaces': 'Necklaces' } },
         'mens-bracelets': { title: 'Men’s Bracelets', crumb: 'Men’s Bracelets', parent: 'mens', intro: 'Bold chains and refined cuffs for him.', img: 'images/mens/gold-leather-bracelet.jpg' },
         'mens-necklaces': { title: 'Men’s Necklaces', crumb: 'Men’s Necklaces', parent: 'mens', intro: 'Chains and pendants with quiet confidence.', img: 'images/mens/long-bar-pendant-necklace.jpg' }
@@ -42,7 +28,7 @@
     const $$ = (s, el = document) => [...el.querySelectorAll(s)];
     const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     const waLink = (text) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
-    const money = (n) => 'P' + Number(n).toFixed(2);
+    const money = (n) => CURRENCY + Number(n).toFixed(2);
     const priceLabel = (p) => (typeof p.price === 'number' ? money(p.price) : 'Price on request');
     const byId = (id) => products.find((p) => p.id === id);
     const inCat = (p, c) => (CATS[c] && CATS[c].members ? CATS[c].members.includes(p.cat) : p.cat === c || (p.also || []).includes(c));
@@ -291,7 +277,8 @@
         const crumbs = $('[data-shop-crumbs]');
         crumbs.innerHTML = `<a href="index.html">Home</a><span>/</span>${cat.parent ? `<a href="shop.html?c=${cat.parent}">${esc(CATS[cat.parent].crumb)}</a><span>/</span>` : ''}<span aria-current="page">${esc(cat.crumb)}</span>`;
 
-        const list = products.filter((p) => inCat(p, c));
+        // pieces made for this category first, then sets that also include it
+        const list = products.filter((p) => inCat(p, c)).sort((a, b) => (a.cat !== c) - (b.cat !== c));
         const grid = $('[data-grid]');
         const filtersEl = $('[data-filters]');
         const countEl = $('[data-count]');
@@ -454,18 +441,72 @@
         syncAddress();
         renderSummary();
 
-        form.addEventListener('submit', (e) => {
+        // Save the order on the server (Neon database). Returns { orderNo } or throws.
+        const saveOrder = async (payload) => {
+            if (location.protocol === 'file:') throw Object.assign(new Error('offline preview'), { soft: true });
+            const ctrl = new AbortController();
+            const timer = setTimeout(() => ctrl.abort(), 10000);
+            try {
+                const res = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                    signal: ctrl.signal
+                });
+                const data = await res.json().catch(() => ({}));
+                if (res.ok && data.orderNo) return data;
+                // 4xx = something wrong with what was entered; show it. 5xx = server trouble; fall back to WhatsApp.
+                throw Object.assign(new Error(data.error || 'Could not save order'), { soft: res.status >= 500 || res.status === 404 });
+            } catch (err) {
+                if (err.name === 'AbortError' || err instanceof TypeError) err.soft = true;
+                throw err;
+            } finally { clearTimeout(timer); }
+        };
+
+        let placing = false;
+        form.addEventListener('submit', async (e) => {
             e.preventDefault();
-            if (!bag.length) return;
+            if (!bag.length || placing) return;
             if (!form.checkValidity()) { form.reportValidity(); return; }
             const f = new FormData(form);
             const d = getDel();
             const pay = PAYMENT.find((p) => p.id === f.get('payment'));
             const t = bagTotals();
             const fee = typeof d.fee === 'number' ? d.fee : 0;
-            const now = new Date();
-            const orderNo = 'GG-' + now.toISOString().slice(2, 10).replace(/-/g, '') + '-' + String(Math.floor(Math.random() * 9000) + 1000);
             const name = `${f.get('first')} ${f.get('last')}`.trim();
+
+            const btn = $('.co-place', form);
+            const errEl = $('[data-co-error]', form);
+            placing = true;
+            btn.disabled = true;
+            btn.textContent = 'Placing order…';
+            errEl.hidden = true;
+            // Open the WhatsApp tab now (while we still have the click), then point it at the message once saved.
+            let waWin = null;
+            try { waWin = window.open('about:blank', '_blank'); if (waWin) waWin.opener = null; } catch (err) { waWin = null; }
+
+            let orderNo;
+            try {
+                const saved = await saveOrder({
+                    first: f.get('first'), last: f.get('last'), phone: f.get('phone'), email: f.get('email'),
+                    delivery: d.id, address: f.get('address'), town: f.get('town'),
+                    payment: f.get('payment'), notes: f.get('notes'), website: f.get('website'),
+                    items: bag.map((l) => ({ id: l.id, qty: l.qty, colour: l.colour || null }))
+                });
+                orderNo = saved.orderNo;
+            } catch (err) {
+                if (!err.soft) {
+                    if (waWin) waWin.close();
+                    placing = false;
+                    btn.disabled = false;
+                    btn.textContent = 'Place Order';
+                    errEl.textContent = err.message;
+                    errEl.hidden = false;
+                    return;
+                }
+                // Server unreachable: still let the customer send the order on WhatsApp.
+                orderNo = 'GG-' + new Date().toISOString().slice(2, 10).replace(/-/g, '') + '-W' + String(Math.floor(Math.random() * 9000) + 1000);
+            }
 
             const lines = bag.map((l) => {
                 const p = byId(l.id);
@@ -500,7 +541,7 @@
                 <span class="confirm-icon"><i class="fa-solid fa-check"></i></span>
                 <span class="eyebrow">Order ${esc(orderNo)}</span>
                 <h1>Thank you, ${esc(f.get('first'))}</h1>
-                <p>Your order is almost done. <strong>Send it to us on WhatsApp</strong> so we can confirm availability, ${pay.id === 'cash' ? 'and arrange your' : 'send you payment details and arrange your'} ${d.needsAddress ? 'delivery' : 'meet-up at ' + esc(d.label)}.</p>
+                <p>Your order is almost done. <strong>Send it to us on WhatsApp</strong> so we can confirm availability and arrange your ${d.needsAddress ? 'delivery' : 'meet-up at ' + esc(d.label)}. You'll pay by ${esc(pay.label)} when you receive your order.</p>
                 <a href="${link}" class="btn btn-wa" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Send my order on WhatsApp</a>
                 <div class="confirm-box">
                     <div class="co-lines">${summaryHTML}</div>
@@ -513,7 +554,8 @@
                 <a href="index.html" class="text-link">Back to the home page <i class="fa-solid fa-arrow-right"></i></a>
             </div>`;
             window.scrollTo({ top: 0 });
-            window.open(link, '_blank', 'noopener');
+            if (waWin && !waWin.closed) waWin.location.href = link;
+            placing = false;
         });
     }
 

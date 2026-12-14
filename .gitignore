@@ -1,0 +1,12 @@
+node_modules/
+.vercel/
+.env
+.env.local
+.env*.local
+
+# Original photo folders (the site uses the cleaned copies in images/)
+Wigs/
+earings/
+Mens necklaces/
+vid */
+New images/
