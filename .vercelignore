@@ -1,14 +1,14 @@
-Wigs/
-earings/
-Mens necklaces/
-vid 1/
-vid 2/
-vid 3/
-vid 4/
-vid 5/
-vid 6/
-scripts/
-db/
+/Wigs/
+/earings/
+/Mens necklaces/
+/vid 1/
+/vid 2/
+/vid 3/
+/vid 4/
+/vid 5/
+/vid 6/
+/scripts/
+/db/
 .env
 .env.local
-New images
+/New images
