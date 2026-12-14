@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grace &amp; Glamour</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+    <header class="topbar">
+        <a href="index.html" class="logo" aria-label="Grace &amp; Glamour home">Grace <span>&amp;</span> Glamour</a>
+        <div class="top-actions">
+            <button class="top-btn bag-btn" type="button" data-bag-open aria-label="Open bag"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="bag-word">Bag</span><span class="bag-count" data-bag-count hidden>0</span></button>
+            <button class="top-btn menu-btn" type="button" aria-expanded="false" aria-controls="overlay-nav">
+                <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
+                <span class="menu-label">Menu</span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="pdp-wrap">
+            <div class="wrap" data-product></div>
+        </section>
+
+        <section class="section" style="padding-top:0">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2>You might also like</h2>
+                </div>
+                <div class="grid" data-related></div>
+            </div>
+        </section>
+    </main>
+
+    <a class="wa-float" href="#" data-wa="Hi Grace & Glamour!" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+    <script src="shop-config.js"></script>
+    <script src="products.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>

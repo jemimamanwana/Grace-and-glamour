@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Orders | Grace &amp; Glamour</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body { background: #f5f1eb; }
+        .adm { width: min(1100px, 100% - 3rem); margin: 0 auto; padding: 3rem 0 8rem; }
+        .adm-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.6rem; margin-bottom: 3rem; }
+        .adm-top h1 { font-size: 4rem; font-weight: 300; }
+        .adm-top .logo { font-size: 1.6rem; display: block; margin-bottom: 0.4rem; }
+        .adm-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+        .adm-actions .btn { padding: 1.1rem 2rem; }
+        .login { max-width: 420px; margin: 12vh auto 0; background: #fff; border: 1px solid var(--line); padding: 4rem; }
+        .login h1 { font-size: 3.6rem; font-weight: 300; margin-bottom: 0.6rem; }
+        .login p { color: var(--muted); font-size: 1.4rem; margin-bottom: 2.4rem; }
+        .tabs { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-bottom: 2.4rem; }
+        .tabs button { border: 1px solid var(--line); background: #fff; padding: 1rem 1.8rem; font-size: 1.1rem; letter-spacing: 0.2em; text-transform: uppercase; }
+        .tabs button[aria-pressed="true"] { background: var(--ink); color: var(--cream); border-color: var(--ink); }
+        .tabs b { font-weight: 500; margin-left: 0.6rem; }
+        .order { background: #fff; border: 1px solid var(--line); margin-bottom: 1.6rem; }
+        .order-head { display: grid; grid-template-columns: 1fr auto; gap: 1rem 2rem; padding: 2rem 2.4rem; border-bottom: 1px solid var(--line); }
+        .order-no { font-family: var(--serif); font-size: 2.4rem; line-height: 1.1; }
+        .order-when { font-size: 1.3rem; color: var(--muted); }
+        .order-body { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 2.4rem; padding: 2rem 2.4rem; font-size: 1.45rem; }
+        .order-body h3 { font-family: var(--sans); font-size: 1.05rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold-deep); font-weight: 400; margin-bottom: 0.8rem; }
+        .order-body ul { list-style: none; display: grid; gap: 0.4rem; }
+        .order-body a { border-bottom: 1px solid var(--gold); }
+        .order-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2rem; padding: 1.6rem 2.4rem; background: #fbf9f6; border-top: 1px solid var(--line); }
+        .order-foot select { font: inherit; font-size: 1.4rem; padding: 0.8rem 1.2rem; border: 1px solid var(--line); background: #fff; }
+        .order-foot label { display: inline-flex; align-items: center; gap: 0.8rem; font-size: 1.4rem; }
+        .order-foot .wa { margin-left: auto; }
+        .pill { display: inline-block; padding: 0.3rem 1.2rem; border-radius: 99px; font-size: 1.1rem; letter-spacing: 0.16em; text-transform: uppercase; }
+        .pill-new { background: #fff1cf; color: #7a5a00; }
+        .pill-confirmed { background: #dcecff; color: #1d4f8a; }
+        .pill-ready { background: #e8dcff; color: #57309a; }
+        .pill-completed { background: #dcf3e3; color: #1f6b3a; }
+        .pill-cancelled { background: #eee; color: #666; }
+        .pill-paid { background: #dcf3e3; color: #1f6b3a; }
+        .pill-unpaid { background: #fbeceb; color: #a3261b; }
+        .note { width: 100%; }
+        .note textarea { width: 100%; font: inherit; font-size: 1.4rem; padding: 0.8rem 1rem; border: 1px solid var(--line); min-height: 4.4rem; resize: vertical; }
+        .msg { padding: 1.4rem 1.8rem; margin-bottom: 2rem; border: 1px solid var(--line); background: #fff; font-size: 1.45rem; }
+        .msg.err { color: #a3261b; background: #fbeceb; border-color: #f0c9c5; }
+        .empty-orders { text-align: center; padding: 6rem 2rem; color: var(--muted); background: #fff; border: 1px solid var(--line); }
+        @media (max-width: 800px) { .order-body { grid-template-columns: 1fr; } .order-foot .wa { margin-left: 0; } }
+    </style>
+</head>
+<body>
+    <section class="login" data-login>
+        <span class="logo">Grace <span>&amp;</span> Glamour</span>
+        <h1>Orders</h1>
+        <p>Enter the admin password to see your orders.</p>
+        <form data-login-form>
+            <div class="field"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+            <p class="msg err" data-login-err hidden></p>
+            <button class="btn btn-dark btn-block" type="submit">Sign in</button>
+        </form>
+    </section>
+
+    <main class="adm" data-app hidden>
+        <div class="adm-top">
+            <div>
+                <a href="index.html" class="logo">Grace <span>&amp;</span> Glamour</a>
+                <h1>Orders</h1>
+            </div>
+            <div class="adm-actions">
+                <button class="btn" type="button" data-refresh><i class="fa-solid fa-rotate"></i> Refresh</button>
+                <button class="btn" type="button" data-logout>Sign out</button>
+            </div>
+        </div>
+        <div class="tabs" role="group" aria-label="Filter by status" data-tabs></div>
+        <div data-msg></div>
+        <div data-list></div>
+    </main>
+
+    <script src="shop-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

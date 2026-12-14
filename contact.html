@@ -3,41 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | Grace &amp; Glamour</title>
-    <meta name="description" content="Contact Grace &amp; Glamour on WhatsApp, phone or email.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <script>
-        document.documentElement.classList.add('js');
-    </script>
+    <title>Contact | Grace &amp; Glamour</title>
+    <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-    <header class="site-header">
-        <div class="wrap">
-            <a href="index.html" class="logo" aria-label="Grace &amp; Glamour home">Grace <span>&amp;</span> Glamour</a>
-            <nav class="nav" aria-label="Main">
-                <a href="index.html">Home</a>
-                <a href="jewellery.html">Jewellery</a>
-                <a href="wigs.html">Wigs</a>
-                <a href="contact.html" aria-current="page">Contact</a>
-                <a href="#" class="btn btn-gold" data-wa="Hi Grace & Glamour! I'd like to place an order."><i class="fa-brands fa-whatsapp"></i> Order</a>
-            </nav>
-            <button class="menu-btn" type="button" aria-expanded="false" aria-controls="overlay-nav">
+    <header class="topbar">
+        <a href="index.html" class="logo" aria-label="Grace &amp; Glamour home">Grace <span>&amp;</span> Glamour</a>
+        <div class="top-actions">
+            <button class="top-btn bag-btn" type="button" data-bag-open aria-label="Open bag"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i><span class="bag-word">Bag</span><span class="bag-count" data-bag-count hidden>0</span></button>
+            <button class="top-btn menu-btn" type="button" aria-expanded="false" aria-controls="overlay-nav">
                 <span class="menu-lines" aria-hidden="true"><i></i><i></i></span>
                 <span class="menu-label">Menu</span>
             </button>
         </div>
     </header>
-    <nav class="overlay-nav" id="overlay-nav" aria-label="Mobile">
-        <a href="index.html">Home</a>
-        <a href="jewellery.html">Jewellery</a>
-        <a href="wigs.html">Wigs</a>
-        <a href="contact.html" aria-current="page">Contact</a>
-        <a href="#" class="btn btn-gold" data-wa="Hi Grace & Glamour! I'd like to place an order."><i class="fa-brands fa-whatsapp"></i> Order on WhatsApp</a>
-    </nav>
 
     <main>
         <section class="page-hero">
@@ -55,13 +39,13 @@
             <div class="wrap contact-grid">
                 <div class="contact-cards reveal">
                     <a class="contact-card" href="#" data-wa="Hi Grace & Glamour! I'd like to place an order.">
-                        <i class="fa-brands fa-whatsapp"></i><div><small>WhatsApp</small><strong>+267 76 146 451</strong></div>
+                        <i class="fa-brands fa-whatsapp"></i><div><small>WhatsApp</small><strong>+266 6229 3048</strong></div>
                     </a>
-                    <a class="contact-card" href="tel:+26776146451">
-                        <i class="fa-solid fa-phone"></i><div><small>Call us</small><strong>+267 76 146 451</strong></div>
+                    <a class="contact-card" href="tel:+26662293048">
+                        <i class="fa-solid fa-phone"></i><div><small>Call us</small><strong>+266 6229 3048</strong></div>
                     </a>
-                    <a class="contact-card" href="mailto:jemimamanwana288@gmail.com">
-                        <i class="fa-regular fa-envelope"></i><div><small>Email</small><strong>jemimamanwana288@gmail.com</strong></div>
+                    <a class="contact-card" href="mailto:gracemanwana290@gmail.com">
+                        <i class="fa-regular fa-envelope"></i><div><small>Email</small><strong>gracemanwana290@gmail.com</strong></div>
                     </a>
                 </div>
                 <form class="form reveal" data-wa-form>
@@ -72,10 +56,12 @@
                     <div class="field">
                         <label for="interest">I'm interested in</label>
                         <select id="interest" name="interest" required>
-                            <option value="Gold jewellery sets">Gold jewellery sets</option>
-                            <option value="Crystal &amp; gemstone jewellery">Crystal &amp; gemstone jewellery</option>
-                            <option value="Pearl jewellery">Pearl jewellery</option>
                             <option value="Wigs">Wigs</option>
+                            <option value="Necklaces">Necklaces</option>
+                            <option value="Men's jewellery">Men's jewellery</option>
+                            <option value="Rings">Rings</option>
+                            <option value="Bracelets">Bracelets</option>
+                            <option value="An existing order">An existing order</option>
                             <option value="Something else">Something else</option>
                         </select>
                     </div>
@@ -87,38 +73,9 @@
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="wrap">
-            <div class="footer-grid">
-                <div>
-                    <a href="index.html" class="logo">Grace <span>&amp;</span> Glamour</a>
-                    <p>Jewellery and wigs for the woman who loves to shine. Beautiful things, chosen with care.</p>
-                </div>
-                <div>
-                    <h3>Explore</h3>
-                    <ul>
-                        <li><a href="jewellery.html">Jewellery</a></li>
-                        <li><a href="wigs.html">Wigs</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h3>Get in touch</h3>
-                    <address>
-                        <span><i class="fa-brands fa-whatsapp"></i><a href="#" data-wa="Hi Grace & Glamour!">WhatsApp us</a></span>
-                        <span><i class="fa-solid fa-phone"></i><a href="tel:+26776146451">+267 76 146 451</a></span>
-                        <span><i class="fa-regular fa-envelope"></i><a href="mailto:jemimamanwana288@gmail.com">jemimamanwana288@gmail.com</a></span>
-                    </address>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <span>© <span data-year>2026</span> Grace &amp; Glamour. All rights reserved.</span>
-            </div>
-        </div>
-    </footer>
+    <a class="wa-float" href="#" data-wa="Hi Grace & Glamour!" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
 
-    <a class="wa-float" href="#" data-wa="Hi Grace & Glamour! I'd like to place an order." aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-
+    <script src="shop-config.js"></script>
     <script src="products.js"></script>
     <script src="main.js"></script>
 </body>
